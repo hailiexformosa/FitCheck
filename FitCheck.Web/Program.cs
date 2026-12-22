@@ -22,7 +22,8 @@ namespace FitCheck.Web
                     builder.Configuration.GetConnectionString(
                         "FitCheckDbConnectionString")));
 
-            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IUserRepository,
+                UserRepository>();
 
             builder.Services.AddScoped<IOutfitAnalysisRepository,
                 OutfitAnalysisRepository>();
@@ -35,6 +36,12 @@ namespace FitCheck.Web
 
             builder.Services.AddScoped<ICloudinaryService,
                 CloudinaryService>();
+
+            builder.Services.Configure<CodexSettings>(
+                builder.Configuration.GetSection("Codex"));
+
+            builder.Services.AddScoped<ICodexService,
+                CodexService>();
 
             builder.Services.AddAuthentication(
                 CookieAuthenticationDefaults.AuthenticationScheme)
