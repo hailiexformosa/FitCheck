@@ -12,8 +12,25 @@
     const occasion = document.getElementById("occasion");
     const analyseButton = document.getElementById("analyseButton");
     const uploadError = document.getElementById("uploadError");
+    const analysisLoading = document.getElementById("analysisLoading");
 
-    if (!form) {
+    const analysisResults = document.getElementById("analysisResults");
+    const resultsHeading = document.getElementById("resultsHeading");
+    const resultImage = document.getElementById("resultImage");
+    const resultRating = document.getElementById("resultRating");
+    const ratingCircle = document.getElementById("ratingCircle");
+    const resultOccasion = document.getElementById("resultOccasion");
+    const resultSummary = document.getElementById("resultSummary");
+    const resultStyle = document.getElementById("resultStyle");
+    const resultColours = document.getElementById("resultColours");
+    const resultSuitability = document.getElementById("resultSuitability");
+    const resultAccessories = document.getElementById("resultAccessories");
+    const resultImprovements = document.getElementById("resultImprovements");
+    const resultAlternatives = document.getElementById("resultAlternatives");
+    const resultVerdict = document.getElementById("resultVerdict");
+    const newAnalysisButton = document.getElementById("newAnalysisButton");
+
+    if (!form || !analysisResults) {
         return;
     }
 
@@ -75,13 +92,11 @@
 
     });
 
-
     dropZone.addEventListener("dragleave", function () {
 
         dropZone.classList.remove("drag-over");
 
     });
-
 
     dropZone.addEventListener("drop", function (event) {
 
@@ -263,6 +278,14 @@
 
         uploadError.hidden = false;
 
+        uploadError.scrollIntoView({
+
+            behavior: getScrollBehaviour(),
+
+            block: "nearest"
+
+        });
+
     }
 
 
@@ -271,6 +294,17 @@
         uploadError.textContent = "";
 
         uploadError.hidden = true;
+
+    }
+
+
+    // Respect reduced motion preferences
+
+    function getScrollBehaviour() {
+
+        return window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth";
 
     }
 
@@ -289,9 +323,19 @@
 
         occasion.disabled = loading;
 
+        analysisLoading.hidden = !loading;
+
         if (loading) {
 
             analyseButton.textContent = "Analysing your outfit...";
+
+            analysisLoading.scrollIntoView({
+
+                behavior: getScrollBehaviour(),
+
+                block: "nearest"
+
+            });
 
         }
         else {
@@ -303,6 +347,157 @@
         updateAnalyseButton();
 
     }
+
+
+    // Populate recommendation lists safely
+
+    function populateList(element, items) {
+
+        element.replaceChildren();
+
+        if (!Array.isArray(items)) {
+
+            return;
+
+        }
+
+        items.forEach(function (item) {
+
+            if (typeof item === "string") {
+
+                const listItem = document.createElement("li");
+
+                listItem.textContent = item;
+
+                element.appendChild(listItem);
+
+            }
+
+        });
+
+    }
+
+
+    // Display the AI analysis results
+
+    function displayResults(result) {
+
+        const feedback = result.feedback;
+
+        const rating = Number(feedback.overallRating);
+
+        if (!Number.isInteger(rating) ||
+            rating < 0 ||
+            rating > 10) {
+
+            throw new Error("Invalid rating.");
+
+        }
+
+        const imageUrl = new URL(result.transformedImageUrl);
+
+        if (imageUrl.protocol !== "https:" ||
+            imageUrl.hostname !== "res.cloudinary.com") {
+
+            throw new Error("Invalid image URL.");
+
+        }
+
+        resultImage.src = imageUrl.href;
+
+        resultRating.textContent = rating === 0 ? "N/A" : rating;
+
+        ratingCircle.style.setProperty(
+            "--rating-progress",
+            (rating * 10) + "%"
+        );
+
+        ratingCircle.setAttribute(
+            "aria-label",
+            rating === 0
+                ? "No outfit rating available"
+                : "Overall style rating: " + rating + " out of 10"
+        );
+
+        resultOccasion.textContent = result.occasion;
+
+        resultSummary.textContent = feedback.summary;
+
+        resultStyle.textContent = feedback.outfitStyle;
+
+        resultColours.textContent = feedback.colourCoordination;
+
+        resultSuitability.textContent = feedback.occasionSuitability;
+
+        resultVerdict.textContent = feedback.finalVerdict;
+
+        populateList(
+            resultAccessories,
+            feedback.recommendedAccessories
+        );
+
+        populateList(
+            resultImprovements,
+            feedback.possibleImprovements
+        );
+
+        populateList(
+            resultAlternatives,
+            feedback.alternativeStylingIdeas
+        );
+
+        analysisResults.hidden = false;
+
+        resultsHeading.focus({
+            preventScroll: true
+        });
+
+        analysisResults.scrollIntoView({
+
+            behavior: getScrollBehaviour(),
+
+            block: "start"
+
+        });
+
+    }
+
+
+    // Start another outfit analysis
+
+    newAnalysisButton.addEventListener("click", function () {
+
+        if (isAnalysing) {
+
+            return;
+
+        }
+
+        analysisResults.hidden = true;
+
+        resultImage.removeAttribute("src");
+
+        resetImage();
+
+        occasion.value = "";
+
+        clearError();
+
+        updateAnalyseButton();
+
+        document.getElementById("analyse").scrollIntoView({
+
+            behavior: getScrollBehaviour(),
+
+            block: "start"
+
+        });
+
+        browseButton.focus({
+            preventScroll: true
+        });
+
+    });
 
 
     // Submit the outfit to the REST API
@@ -344,7 +539,9 @@
 
         if (!tokenInput || !tokenInput.value) {
 
-            showError("Security verification failed. Please refresh the page.");
+            showError(
+                "Security verification failed. Please refresh the page."
+            );
 
             return;
 
@@ -358,6 +555,13 @@
         formData.append("Image", selectedFile);
 
         formData.append("Occasion", occasion.value);
+
+
+        // Hide previous results
+
+        analysisResults.hidden = true;
+
+        resultImage.removeAttribute("src");
 
 
         // Prevent duplicate submissions
@@ -383,7 +587,7 @@
             });
 
 
-            // Handle an expired or missing authentication cookie
+            // Handle an expired authentication session
 
             if (response.status === 401) {
 
@@ -427,6 +631,34 @@
                     );
 
                 }
+                else if (response.status === 403) {
+
+                    showError(
+                        "You do not have permission to perform this action."
+                    );
+
+                }
+                else if (response.status === 413) {
+
+                    showError(
+                        "The uploaded photograph is too large."
+                    );
+
+                }
+                else if (response.status === 503) {
+
+                    showError(
+                        "An analysis service is currently unavailable. Please try again later."
+                    );
+
+                }
+                else if (response.status === 504) {
+
+                    showError(
+                        "The analysis took too long. Please try again."
+                    );
+
+                }
                 else {
 
                     showError(
@@ -453,24 +685,32 @@
             }
 
 
-            // Temporary success output for integration testing
-
-            console.log("FitCheck analysis successful.");
-
-            console.log(result);
-
-            alert(
-                "Your outfit analysis was completed successfully!"
-            );
+            // Reset the upload form
 
             resetImage();
 
             occasion.value = "";
 
+            setLoading(false);
+
+
+            // Display the personalised fashion report
+
+            try {
+
+                displayResults(result);
+
+            }
+            catch (error) {
+
+                showError(
+                    "Your analysis was saved, but the results could not be displayed."
+                );
+
+            }
+
         }
         catch (error) {
-
-            console.error("FitCheck analysis error:", error);
 
             showError(
                 "Unable to complete the request. Please check your connection and try again."

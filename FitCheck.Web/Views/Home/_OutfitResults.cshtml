@@ -1,0 +1,271 @@
+﻿<link rel="stylesheet"
+      href="~/css/results.css"
+      asp-append-version="true" />
+
+<section id="analysisResults"
+         class="analysis-results"
+         aria-labelledby="resultsHeading"
+         hidden>
+
+    <div class="results-heading">
+
+        <span class="section-eyebrow">
+            YOUR PERSONALISED STYLE REPORT
+        </span>
+
+        <h2 id="resultsHeading" tabindex="-1">
+            Your FitCheck results.
+        </h2>
+
+        <p>
+            Discover what works and how to elevate your look.
+        </p>
+
+    </div>
+
+    <div class="results-overview">
+
+        <div class="results-image-card">
+
+            <img id="resultImage"
+                 alt="Analysed outfit photograph" />
+
+            <div class="results-image-caption">
+                YOUR OUTFIT
+            </div>
+
+        </div>
+
+        <div class="results-rating-card">
+
+            <span class="section-eyebrow">
+                OVERALL STYLE RATING
+            </span>
+
+            <div id="ratingCircle" class="rating-circle">
+
+                <div class="rating-inner">
+
+                    <span id="resultRating"></span>
+
+                    <span class="rating-total">
+                        OUT OF 10
+                    </span>
+
+                </div>
+
+            </div>
+
+            <span id="resultOccasion"
+                  class="result-occasion">
+            </span>
+
+            <p id="resultSummary"
+               class="result-summary">
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="results-grid">
+
+        <article class="result-card">
+
+            <span class="result-card-number">01</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M8 3l4 2 4-2 6 4-3 5-3-2v11H8V10l-3 2-3-5z" />
+
+                </svg>
+
+            </div>
+
+            <h3>Outfit style</h3>
+
+            <p id="resultStyle"></p>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">02</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-5-6-9-6z" />
+
+                    <circle cx="7" cy="10" r="1" />
+                    <circle cx="10" cy="6" r="1" />
+                    <circle cx="15" cy="7" r="1" />
+
+                </svg>
+
+            </div>
+
+            <h3>Colour coordination</h3>
+
+            <p id="resultColours"></p>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">03</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <rect x="3" y="5"
+                          width="18" height="16"
+                          rx="2" />
+
+                    <path d="M7 3v4M17 3v4M3 10h18" />
+
+                </svg>
+
+            </div>
+
+            <h3>Occasion suitability</h3>
+
+            <p id="resultSuitability"></p>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">04</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M3 8l4-5h10l4 5-9 13z" />
+                    <path d="M3 8h18M7 3l5 18 5-18" />
+
+                </svg>
+
+            </div>
+
+            <h3>Recommended accessories</h3>
+
+            <ul id="resultAccessories"
+                class="result-list">
+            </ul>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">05</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M12 2l2.5 7.5L22 12
+                    l-7.5 2.5L12 22
+                    l-2.5-7.5L2 12
+                    l7.5-2.5z" />
+
+                </svg>
+
+            </div>
+
+            <h3>Possible improvements</h3>
+
+            <ul id="resultImprovements"
+                class="result-list">
+            </ul>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">06</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M20 7a9 9 0 0 0-15-2L2 8" />
+                    <path d="M2 3v5h5" />
+                    <path d="M4 17a9 9 0 0 0 15 2l3-3" />
+                    <path d="M22 21v-5h-5" />
+
+                </svg>
+
+            </div>
+
+            <h3>Alternative styling ideas</h3>
+
+            <ul id="resultAlternatives"
+                class="result-list">
+            </ul>
+
+        </article>
+
+    </div>
+
+    <div class="result-verdict">
+
+        <span class="section-eyebrow">
+            THE FINAL VERDICT
+        </span>
+
+        <h3>From your AI stylist.</h3>
+
+        <p id="resultVerdict"></p>
+
+    </div>
+
+    <div class="results-footer">
+
+        <p class="results-saved">
+
+            <span aria-hidden="true">&#10003;</span>
+
+            Your analysis has been saved to your account.
+
+        </p>
+
+        <button type="button"
+                id="newAnalysisButton"
+                class="new-analysis-button">
+
+            Analyse another outfit &rarr;
+
+        </button>
+
+        <p class="results-disclaimer">
+            AI-generated fashion suggestions are subjective.
+            Your personal style is always your choice.
+        </p>
+
+    </div>
+
+</section>

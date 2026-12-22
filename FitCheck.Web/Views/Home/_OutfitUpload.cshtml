@@ -1,6 +1,4 @@
-﻿<form id="outfitAnalysisForm"
-      enctype="multipart/form-data"
-      method="post">
+﻿<form id="outfitAnalysisForm" enctype="multipart/form-data" method="post">
 
     @Html.AntiForgeryToken()
 
@@ -87,13 +85,9 @@
                 to receive personalised fashion recommendations.
             </p>
 
-            <label for="occasion">
-                Occasion
-            </label>
+            <label for="occasion">Occasion</label>
 
-            <select id="occasion"
-                    name="Occasion"
-                    required>
+            <select id="occasion" name="Occasion" required>
 
                 <option value="">Select an occasion</option>
                 <option value="Casual">Casual</option>
@@ -126,6 +120,55 @@
             </p>
 
         </div>
+
+    </div>
+
+    <div id="analysisLoading"
+         class="analysis-loading"
+         role="status"
+         aria-live="polite"
+         hidden>
+
+        <div class="loading-symbol">
+
+            <div class="loading-spinner"></div>
+
+            <svg viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-hidden="true">
+
+                <path d="M12 2l2.5 7.5L22 12
+                l-7.5 2.5L12 22
+                l-2.5-7.5L2 12
+                l7.5-2.5z" />
+
+            </svg>
+
+        </div>
+
+        <span class="section-eyebrow">
+            YOUR PERSONAL AI STYLIST
+        </span>
+
+        <h3>Discovering your style...</h3>
+
+        <p>
+            Our AI stylist is reviewing your outfit,
+            colour coordination and occasion to create
+            personalised recommendations.
+        </p>
+
+        <div class="loading-dots" aria-hidden="true">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <span class="loading-note">
+            This may take a moment. Please keep this page open.
+        </span>
 
     </div>
 
