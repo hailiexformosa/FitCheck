@@ -1,6 +1,9 @@
 using FitCheck.Web.Data;
 using FitCheck.Web.Repositories;
+using FitCheck.Web.Models.Domain;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 
 namespace FitCheck.Web
 {
@@ -22,7 +25,58 @@ namespace FitCheck.Web
             builder.Services.AddScoped<IOutfitAnalysisRepository,
                 OutfitAnalysisRepository>();
 
+            builder.Services.AddScoped<IPasswordHasher<User>,
+                PasswordHasher<User>>();
+
+            builder.Services.AddAuthentication(
+                CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.LoginPath = "/Account/Login";
+                    options.AccessDeniedPath = "/Account/AccessDenied";
+
+                    options.Cookie.Name = "FitCheck.Auth";
+                    options.Cookie.HttpOnly = true;
+                    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                    options.Cookie.SameSite = SameSiteMode.Lax;
+
+                    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+
+                    options.Events.OnRedirectToLogin = context =>
+                    {
+                        if (context.Request.Path.StartsWithSegments("/api"))
+                        {
+                            context.Response.StatusCode = 401;
+                        }
+                        else
+                        {
+                            context.Response.Redirect(context.RedirectUri);
+                        }
+
+                        return Task.CompletedTask;
+                    };
+
+                    options.Events.OnRedirectToAccessDenied = context =>
+                    {
+                        if (context.Request.Path.StartsWithSegments("/api"))
+                        {
+                            context.Response.StatusCode = 403;
+                        }
+                        else
+                        {
+                            context.Response.Redirect(context.RedirectUri);
+                        }
+
+                        return Task.CompletedTask;
+                    };
+                });
+
             var app = builder.Build();
+
+            if (app.Environment.IsDevelopment())
+            {
+                DatabaseSeeder.SeedUsers(app.Services);
+            }
 
             if (!app.Environment.IsDevelopment())
             {
@@ -35,6 +89,7 @@ namespace FitCheck.Web
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(

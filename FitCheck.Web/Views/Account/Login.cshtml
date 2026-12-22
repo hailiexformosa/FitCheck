@@ -1,0 +1,133 @@
+﻿@model FitCheck.Web.Models.ViewModels.LoginViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Sign In | FitCheck</title>
+
+    <link rel="stylesheet"
+          href="~/css/login.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="brand-section">
+
+            <div class="brand-logo">
+                FIT<span>CHECK.</span>
+            </div>
+
+            <div class="brand-content">
+
+                <p class="brand-label">
+                    YOUR PERSONAL AI STYLIST
+                </p>
+
+                <h1>
+                    Good style.<br />
+                    Better confidence.
+                </h1>
+
+                <p class="brand-description">
+                    Discover what works for you.
+                    Get personalised outfit feedback,
+                    styling suggestions and a fresh
+                    perspective on your wardrobe.
+                </p>
+
+                <div class="brand-tag">
+                    STYLE SMARTER. FEEL BETTER.
+                </div>
+
+            </div>
+
+            <p class="brand-footer">
+                FITCHECK &copy; 2027
+            </p>
+
+        </section>
+
+        <section class="form-section">
+
+            <div class="login-form-container">
+
+                <p class="form-label">YOUR STYLE JOURNEY</p>
+
+                <h2>Welcome back.</h2>
+
+                <p class="form-description">
+                    Sign in to your personal styling space.
+                </p>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="error-message" role="alert">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                <form method="post"
+                      asp-controller="Account"
+                      asp-action="Login"
+                      asp-antiforgery="true">
+
+                    <div class="form-group">
+
+                        <label asp-for="Email">
+                            Email address
+                        </label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               placeholder="Enter your email"
+                               autocomplete="username"
+                               required />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label asp-for="Password">
+                            Password
+                        </label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required />
+
+                    </div>
+
+                    <button type="submit"
+                            class="login-button">
+                        Sign In
+                    </button>
+
+                </form>
+
+                <p class="privacy-message">
+                    Your outfits. Your feedback.
+                    Your private space.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

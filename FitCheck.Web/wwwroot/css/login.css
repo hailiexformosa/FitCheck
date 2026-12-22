@@ -1,0 +1,225 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #faf7f4;
+    color: #242124;
+}
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Branding section */
+
+.brand-section {
+    width: 48%;
+    padding: 55px 65px;
+    background: linear-gradient( 145deg, #f7e5e8, #eac3cd );
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+    .brand-logo span {
+        color: #9c5267;
+    }
+
+.brand-content {
+    max-width: 500px;
+}
+
+.brand-label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #784454;
+    margin-bottom: 25px;
+}
+
+.brand-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: normal;
+    line-height: 1.12;
+    margin: 0 0 25px;
+}
+
+.brand-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #634b52;
+    max-width: 380px;
+}
+
+.brand-tag {
+    display: inline-block;
+    border: 1px solid #a76e7e;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+.brand-footer {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #784454;
+}
+
+/* Login section */
+
+.form-section {
+    width: 52%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    background-color: #faf7f4;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 410px;
+}
+
+.form-label {
+    color: #9c5267;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.login-form-container h2 {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: normal;
+    margin: 0 0 15px;
+}
+
+.form-description {
+    color: #756d70;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 16px;
+        border: 1px solid #ddd4d5;
+        border-radius: 8px;
+        background-color: #ffffff;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .form-group input:focus {
+            border-color: #b8798b;
+            box-shadow: 0 0 0 3px #f4e3e8;
+        }
+
+        .form-group input::placeholder {
+            color: #9b9295;
+        }
+
+.login-button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 8px;
+    background-color: #242124;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+    .login-button:hover {
+        background-color: #9c5267;
+    }
+
+    .login-button:focus-visible {
+        outline: 3px solid #b8798b;
+        outline-offset: 3px;
+    }
+
+.privacy-message {
+    text-align: center;
+    color: #756d70;
+    font-size: 12px;
+    margin-top: 28px;
+    line-height: 1.6;
+}
+
+.error-message {
+    background-color: #fbe9ed;
+    color: #9b3049;
+    border: 1px solid #e8bac6;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .brand-section {
+        width: 100%;
+        padding: 35px 25px;
+        min-height: 340px;
+    }
+
+    .brand-content {
+        margin-top: 35px;
+    }
+
+        .brand-content h1 {
+            font-size: 42px;
+        }
+
+    .brand-footer {
+        display: none;
+    }
+
+    .form-section {
+        width: 100%;
+        padding: 45px 25px;
+    }
+
+    .login-form-container h2 {
+        font-size: 38px;
+    }
+}
