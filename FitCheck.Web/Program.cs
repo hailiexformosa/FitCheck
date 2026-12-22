@@ -17,6 +17,21 @@ namespace FitCheck.Web
 
             builder.Services.AddControllersWithViews();
 
+            builder.Services.AddAntiforgery(options =>
+            {
+                options.HeaderName = "X-CSRF-TOKEN";
+
+                options.Cookie.Name = "FitCheck.Antiforgery";
+
+                options.Cookie.HttpOnly = true;
+
+                options.Cookie.SecurePolicy =
+                    CookieSecurePolicy.Always;
+
+                options.Cookie.SameSite =
+                    SameSiteMode.Strict;
+            });
+
             builder.Services.AddDbContext<FitCheckDbContext>(options =>
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString(
@@ -106,6 +121,8 @@ namespace FitCheck.Web
 
             app.UseAuthentication();
             app.UseAuthorization();
+
+            app.MapControllers();
 
             app.MapControllerRoute(
                 name: "default",
