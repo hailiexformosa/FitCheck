@@ -1,6 +1,8 @@
 using FitCheck.Web.Data;
 using FitCheck.Web.Repositories;
 using FitCheck.Web.Models.Domain;
+using FitCheck.Web.Models.Configuration;
+using FitCheck.Web.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -27,6 +29,12 @@ namespace FitCheck.Web
 
             builder.Services.AddScoped<IPasswordHasher<User>,
                 PasswordHasher<User>>();
+
+            builder.Services.Configure<CloudinarySettings>(
+                builder.Configuration.GetSection("Cloudinary"));
+
+            builder.Services.AddScoped<ICloudinaryService,
+                CloudinaryService>();
 
             builder.Services.AddAuthentication(
                 CookieAuthenticationDefaults.AuthenticationScheme)
