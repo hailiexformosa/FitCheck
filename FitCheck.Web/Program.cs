@@ -1,4 +1,5 @@
 using FitCheck.Web.Data;
+using FitCheck.Web.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace FitCheck.Web
@@ -15,6 +16,11 @@ namespace FitCheck.Web
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString(
                         "FitCheckDbConnectionString")));
+
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+            builder.Services.AddScoped<IOutfitAnalysisRepository,
+                OutfitAnalysisRepository>();
 
             var app = builder.Build();
 
