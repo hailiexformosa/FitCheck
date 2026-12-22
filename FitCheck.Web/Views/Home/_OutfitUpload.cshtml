@@ -1,0 +1,137 @@
+﻿<form id="outfitAnalysisForm"
+      enctype="multipart/form-data"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div class="outfit-upload-grid">
+
+        <div class="upload-area">
+
+            <input type="file"
+                   id="outfitImage"
+                   name="Image"
+                   accept=".jpg,.jpeg,.png"
+                   hidden />
+
+            <div id="dropZone" class="drop-zone">
+
+                <div id="uploadPlaceholder">
+
+                    <div class="upload-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             aria-hidden="true">
+
+                            <path d="M12 16V4" />
+                            <path d="M7 9l5-5 5 5" />
+                            <path d="M4 16v4h16v-4" />
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Upload your outfit</h3>
+
+                    <p>Drag and drop your photograph here</p>
+
+                    <button type="button"
+                            id="browseButton"
+                            class="browse-button">
+
+                        Browse files
+
+                    </button>
+
+                    <span class="upload-requirements">
+                        JPG, JPEG or PNG · Max 5 MB
+                    </span>
+
+                </div>
+
+                <div id="imagePreviewContainer" hidden>
+
+                    <img id="imagePreview"
+                         class="outfit-preview"
+                         alt="Selected outfit preview" />
+
+                    <p id="selectedFileName"></p>
+
+                    <button type="button"
+                            id="removeImageButton"
+                            class="remove-image-button">
+
+                        Remove photograph
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="outfit-options">
+
+            <span class="section-eyebrow">
+                MAKE IT PERSONAL
+            </span>
+
+            <h3>Tell us about your look</h3>
+
+            <p>
+                Choose the occasion you are dressing for
+                to receive personalised fashion recommendations.
+            </p>
+
+            <label for="occasion">
+                Occasion
+            </label>
+
+            <select id="occasion"
+                    name="Occasion"
+                    required>
+
+                <option value="">Select an occasion</option>
+                <option value="Casual">Casual</option>
+                <option value="Formal">Formal</option>
+                <option value="Office">Office</option>
+                <option value="Date Night">Date Night</option>
+                <option value="Party">Party</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Smart Casual">Smart Casual</option>
+
+            </select>
+
+            <div id="uploadError"
+                 class="upload-error"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <button type="submit"
+                    id="analyseButton"
+                    class="analyse-button"
+                    disabled>
+
+                Analyse my outfit
+
+            </button>
+
+            <p class="upload-privacy">
+                Your outfit analysis is private to your account.
+            </p>
+
+        </div>
+
+    </div>
+
+</form>
+
+<script src="~/js/outfit-upload.js"
+        asp-append-version="true"
+        defer>
+</script>

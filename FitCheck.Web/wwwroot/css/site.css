@@ -1,31 +1,341 @@
+:root {
+    --cream: #FAF7F4;
+    --blush: #F7E5E8;
+    --dusty-pink: #EAC3CD;
+    --rose: #9C5267;
+    --rose-dark: #7D3E51;
+    --charcoal: #242124;
+    --muted: #75656A;
+    --white: #FFFFFF;
+    --border: #EADFE1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Shared navigation */
+
+.fitcheck-header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.fitcheck-navbar {
+    max-width: 1440px;
+    min-height: 88px;
+    margin: 0 auto;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Brand */
+
+.fitcheck-brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--charcoal);
+    flex-shrink: 0;
+}
+
+    .fitcheck-brand:hover {
+        color: var(--charcoal);
+    }
+
+.brand-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.1;
+    letter-spacing: 3px;
+}
+
+.brand-dot {
+    color: var(--rose);
+}
+
+.brand-tagline {
+    margin-top: 6px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--rose);
+    font-weight: bold;
+}
+
+/* Navigation links */
+
+.fitcheck-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+    .fitcheck-navigation .nav-link {
+        color: var(--charcoal);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 0;
+        position: relative;
+        transition: color 0.2s ease;
+    }
+
+    .fitcheck-navigation a.nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--rose);
+        transition: width 0.2s ease;
+    }
+
+    .fitcheck-navigation a.nav-link:hover {
+        color: var(--rose);
+    }
+
+        .fitcheck-navigation a.nav-link:hover::after {
+            width: 100%;
+        }
+
+    .fitcheck-navigation .nav-coming-soon {
+        color: var(--muted);
+        opacity: 0.55;
+        cursor: default;
+    }
+
+/* User account */
+
+.fitcheck-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--blush);
+    color: var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1;
+    padding: 1px 0 0 0;
+    flex-shrink: 0;
+}
+
+.account-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.fitcheck-account form {
+    margin: 0;
+}
+
+.logout-button {
+    display: inline-block;
+    padding: 9px 18px;
+    background-color: transparent;
+    border: 1px solid var(--dusty-pink);
+    border-radius: 6px;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .logout-button:hover {
+        background-color: var(--rose);
+        border-color: var(--rose);
+        color: var(--white);
+    }
+
+/* Main page content */
+
+.fitcheck-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px;
+}
+
+/* Footer */
+
+.fitcheck-footer {
+    background-color: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 30px 48px;
+}
+
+.footer-content {
+    max-width: 1344px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.footer-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-brand p,
+.footer-message p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+.footer-message {
+    text-align: right;
+}
+
+    .footer-message span {
+        font-size: 11px;
+        color: var(--muted);
+    }
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 4px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+
+    .fitcheck-navbar {
+        padding: 18px 24px;
+        gap: 20px;
+    }
+
+    .fitcheck-navigation {
+        gap: 18px;
+    }
+
+    .account-name {
+        display: none;
+    }
+
+    .fitcheck-main {
+        padding: 32px 24px;
+    }
+
+    .fitcheck-footer {
+        padding: 24px;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .fitcheck-navbar {
+        flex-wrap: wrap;
+        padding: 16px 20px;
+        gap: 18px;
+    }
+
+    .brand-name {
+        font-size: 25px;
+    }
+
+    .brand-tagline {
+        font-size: 7px;
+    }
+
+    .fitcheck-navigation {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        gap: 12px;
+    }
+
+        .fitcheck-navigation .nav-link {
+            font-size: 12px;
+        }
+
+    .fitcheck-account {
+        gap: 8px;
+    }
+
+    .account-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .logout-button {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .fitcheck-main {
+        padding: 24px 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .footer-message {
+        text-align: left;
+    }
 }

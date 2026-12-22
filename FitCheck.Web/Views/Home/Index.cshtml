@@ -1,8 +1,197 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<link rel="stylesheet"
+      href="~/css/home.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/css/upload.css"
+      asp-append-version="true" />
+
+<section class="home-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-eyebrow">
+            YOUR PERSONAL AI STYLIST
+        </span>
+
+        <h1>Great style starts <em>with you.</em></h1>
+
+        <p class="hero-description">
+            Discover what works, explore new combinations
+            and dress with confidence. Personalised fashion
+            advice, powered by artificial intelligence.
+        </p>
+
+        <a href="#analyse" class="hero-button">
+            Analyse my outfit
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <div class="hero-note">
+            Personalised advice. Your individual style.
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <img src="~/images/fashion-hero.jpg"
+             alt="Elegant fashion clothing and accessories"
+             class="hero-image" />
+
+        <div class="hero-image-label">
+
+            <span>THE FITCHECK EDIT</span>
+
+            <p>Confidence is always in style.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="welcome-section">
+
+    <span class="section-eyebrow">
+        YOUR STYLE JOURNEY
+    </span>
+
+    <h2>Welcome back, @User.Identity?.Name.</h2>
+
+    <p>
+        Your next great outfit starts here.
+        Let's make every look feel like you.
+    </p>
+
+</section>
+
+<section class="how-it-works">
+
+    <div class="section-heading">
+
+        <span class="section-eyebrow">
+            SIMPLE. PERSONAL. INTELLIGENT.
+        </span>
+
+        <h2>How FitCheck works</h2>
+
+    </div>
+
+    <div class="steps-grid">
+
+        <article class="step-card">
+
+            <span class="step-number">01</span>
+
+            <div class="step-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M4 7h4l2-3h4l2 3h4v13H4z" />
+
+                    <circle cx="12" cy="13" r="4" />
+
+                </svg>
+
+            </div>
+
+            <h3>Upload your outfit</h3>
+
+            <p>
+                Choose a photograph of your outfit and
+                select the occasion you are dressing for.
+            </p>
+
+        </article>
+
+        <article class="step-card">
+
+            <span class="step-number">02</span>
+
+            <div class="step-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M12 2l2.5 7.5L22 12
+                    l-7.5 2.5L12 22
+                    l-2.5-7.5L2 12
+                    l7.5-2.5z" />
+
+                </svg>
+
+            </div>
+
+            <h3>Discover your style</h3>
+
+            <p>
+                Receive personalised AI feedback on your
+                outfit, colour coordination and occasion
+                suitability.
+            </p>
+
+        </article>
+
+        <article class="step-card">
+
+            <span class="step-number">03</span>
+
+            <div class="step-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M12 21 C10 19 3 14 3 8
+                    C3 2 10 2 12 7
+                    C14 2 21 2 21 8
+                    C21 14 14 19 12 21z" />
+
+                </svg>
+
+            </div>
+
+            <h3>Elevate your look</h3>
+
+            <p>
+                Explore accessory recommendations,
+                practical improvements and new ways
+                to style your clothing.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section id="analyse" class="analyse-section">
+
+    <span class="section-eyebrow">
+        YOUR PERSONAL STYLE SESSION
+    </span>
+
+    <h2>Ready for your FitCheck?</h2>
+
+    <p>
+        Upload an outfit and discover personalised
+        fashion recommendations for your occasion.
+    </p>
+
+    <partial name="_OutfitUpload" />
+
+</section>

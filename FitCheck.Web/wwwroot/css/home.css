@@ -1,0 +1,330 @@
+﻿/* Hero section */
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 490px;
+    background: var(--blush);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 64px 56px;
+}
+
+.hero-eyebrow,
+.section-eyebrow {
+    color: var(--rose);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 4.5vw, 72px);
+    font-weight: normal;
+    line-height: 1.12;
+    color: var(--charcoal);
+    margin: 24px 0;
+}
+
+    .hero-content h1 em {
+        display: block;
+        color: var(--rose);
+        font-weight: normal;
+    }
+
+.hero-description {
+    max-width: 430px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px 26px;
+    background: var(--rose);
+    color: var(--white);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+    .hero-button:hover {
+        background: var(--rose-dark);
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+    .hero-button span {
+        font-size: 20px;
+        line-height: 1;
+    }
+
+.hero-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* Hero photograph */
+
+.hero-visual {
+    position: relative;
+    min-height: 490px;
+    overflow: hidden;
+    background: var(--dusty-pink);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.hero-image-label {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    left: 24px;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 22px 24px;
+    border-radius: 6px;
+}
+
+    .hero-image-label span {
+        color: var(--rose);
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 700;
+    }
+
+    .hero-image-label p {
+        font-family: Georgia, serif;
+        font-size: 23px;
+        color: var(--charcoal);
+        margin: 8px 0 0;
+    }
+
+
+/* Welcome section */
+
+.welcome-section {
+    padding: 54px 0 40px;
+}
+
+    .welcome-section h2,
+    .section-heading h2,
+    .analyse-section h2 {
+        font-family: Georgia, serif;
+        font-size: 36px;
+        font-weight: normal;
+        color: var(--charcoal);
+        margin: 12px 0;
+    }
+
+    .welcome-section p,
+    .analyse-section > p {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0;
+    }
+
+
+/* How it works section */
+
+.how-it-works {
+    padding: 38px 0 48px;
+    border-top: 1px solid var(--border);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.step-card {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .step-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(36, 33, 36, 0.06);
+    }
+
+.step-number {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--rose);
+    opacity: 0.45;
+}
+
+.step-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--blush);
+    color: var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+    .step-icon svg {
+        width: 26px;
+        height: 26px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+.step-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* Outfit analysis section */
+
+.analyse-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 48px;
+    text-align: center;
+    scroll-margin-top: 180px;
+}
+
+.upload-placeholder {
+    margin-top: 30px;
+    padding: 48px 24px;
+    background: var(--cream);
+    border: 2px dashed var(--dusty-pink);
+    border-radius: 8px;
+}
+
+    .upload-placeholder p {
+        color: var(--muted);
+        margin: 0;
+    }
+
+
+/* Tablet responsiveness */
+
+@media (max-width: 1100px) {
+
+    .hero-content {
+        padding: 44px 32px;
+    }
+
+    .hero-image-label p {
+        font-size: 20px;
+    }
+
+    .steps-grid {
+        gap: 16px;
+    }
+
+    .step-card {
+        padding: 24px;
+    }
+
+        .step-card h3 {
+            font-size: 21px;
+        }
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 40px 26px;
+    }
+
+        .hero-content h1 {
+            font-size: 44px;
+        }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        min-height: 340px;
+    }
+
+    .hero-image-label {
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+        padding: 18px;
+    }
+
+    .welcome-section {
+        padding: 36px 0;
+    }
+
+        .welcome-section h2,
+        .section-heading h2,
+        .analyse-section h2 {
+            font-size: 28px;
+        }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analyse-section {
+        padding: 30px 20px;
+    }
+
+    .hero-button {
+        width: 100%;
+    }
+}
