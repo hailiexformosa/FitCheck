@@ -1,3 +1,6 @@
+using FitCheck.Web.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace FitCheck.Web
 {
     public class Program
@@ -7,6 +10,11 @@ namespace FitCheck.Web
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<FitCheckDbContext>(options =>
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString(
+                        "FitCheckDbConnectionString")));
 
             var app = builder.Build();
 
