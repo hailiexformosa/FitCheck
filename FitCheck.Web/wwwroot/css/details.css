@@ -1,0 +1,169 @@
+﻿/* Details page navigation */
+
+.details-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.details-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--rose);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+    .details-back-link:hover {
+        color: var(--rose-dark);
+    }
+
+    .details-back-link span {
+        font-size: 20px;
+        line-height: 1;
+    }
+
+
+/* Saved analysis label */
+
+.details-saved-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--blush);
+    color: var(--rose);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Saved results section */
+
+.saved-analysis-results {
+    margin-top: 0;
+}
+
+
+/* Analysis date */
+
+.details-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+    .details-date svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--rose);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+/* Rating number */
+
+.details-rating-number {
+    font-family: Georgia, serif;
+    font-size: 58px;
+    color: var(--charcoal);
+    line-height: 1;
+}
+
+
+/* Details action buttons */
+
+.details-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.details-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    background: var(--white);
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .details-secondary-button:hover {
+        background: var(--rose);
+        color: var(--white);
+    }
+
+.details-actions .new-analysis-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .details-actions .new-analysis-button:hover {
+        color: var(--white);
+    }
+
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .details-navigation {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .details-back-link {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .details-saved-label {
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+
+    .details-date {
+        font-size: 11px;
+        flex-wrap: wrap;
+    }
+
+    .details-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+        .details-secondary-button,
+        .details-actions .new-analysis-button {
+            width: 100%;
+        }
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .details-back-link,
+    .details-secondary-button {
+        transition: none;
+    }
+}

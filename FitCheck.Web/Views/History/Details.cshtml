@@ -1,0 +1,388 @@
+﻿@model FitCheck.Web.Models.ViewModels.OutfitDetailsViewModel
+
+@{
+    ViewData["Title"] = "Outfit Analysis";
+
+    var rating = Model.Feedback.OverallRating;
+
+    var ratingProgress = (rating * 10) + "%";
+}
+
+<link rel="stylesheet"
+      href="~/css/home.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/css/results.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/css/details.css"
+      asp-append-version="true" />
+
+<div class="details-navigation">
+
+    <a asp-controller="History"
+       asp-action="Index"
+       class="details-back-link">
+
+        <span aria-hidden="true">&larr;</span>
+
+        Back to My History
+
+    </a>
+
+    <span class="details-saved-label">
+
+        <span aria-hidden="true">&#10003;</span>
+
+        Saved analysis
+
+    </span>
+
+</div>
+
+<section class="analysis-results saved-analysis-results">
+
+    <div class="results-heading">
+
+        <span class="section-eyebrow">
+            YOUR SAVED STYLE REPORT
+        </span>
+
+        <h2>Your FitCheck results.</h2>
+
+        <p>
+            Revisit your personalised fashion recommendations.
+        </p>
+
+        <div class="details-date">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+                <rect x="3" y="5"
+                      width="18" height="16"
+                      rx="2" />
+
+                <path d="M7 3v4M17 3v4M3 10h18" />
+
+            </svg>
+
+            <time datetime="@DateTime.SpecifyKind(Model.DateCreated, DateTimeKind.Utc).ToString("O")">
+
+                Analysed on
+
+                @Model.DateCreated.ToString("dd MMMM yyyy")
+
+                at
+
+                @Model.DateCreated.ToString("HH:mm") UTC
+
+            </time>
+
+        </div>
+
+    </div>
+
+    <div class="results-overview">
+
+        <div class="results-image-card">
+
+            <img src="@Model.TransformedImageUrl"
+                 alt="@Model.Occasion outfit photograph" />
+
+            <div class="results-image-caption">
+                YOUR OUTFIT
+            </div>
+
+        </div>
+
+        <div class="results-rating-card">
+
+            <span class="section-eyebrow">
+                OVERALL STYLE RATING
+            </span>
+
+            <div class="rating-circle"
+                 style="--rating-progress: @ratingProgress;"
+                 role="img"
+                 aria-label="@(rating == 0
+                    ? "No outfit rating available"
+                    : $"Overall style rating: {rating} out of 10")">
+
+                <div class="rating-inner">
+
+                    <span class="details-rating-number">
+
+                        @(rating == 0
+                            ? "N/A"
+                            : rating.ToString())
+
+                    </span>
+
+                    @if (rating != 0)
+                    {
+                        <span class="rating-total">
+                            OUT OF 10
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+            <span class="result-occasion">
+                @Model.Occasion
+            </span>
+
+            <p class="result-summary">
+                @Model.Feedback.Summary
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="results-grid">
+
+        <article class="result-card">
+
+            <span class="result-card-number">01</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M8 3l4 2 4-2 6 4-3 5-3-2v11H8V10l-3 2-3-5z" />
+
+                </svg>
+
+            </div>
+
+            <h3>Outfit style</h3>
+
+            <p>@Model.Feedback.OutfitStyle</p>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">02</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-5-6-9-6z" />
+
+                    <circle cx="7" cy="10" r="1" />
+                    <circle cx="10" cy="6" r="1" />
+                    <circle cx="15" cy="7" r="1" />
+
+                </svg>
+
+            </div>
+
+            <h3>Colour coordination</h3>
+
+            <p>@Model.Feedback.ColourCoordination</p>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">03</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <rect x="3" y="5"
+                          width="18" height="16"
+                          rx="2" />
+
+                    <path d="M7 3v4M17 3v4M3 10h18" />
+
+                </svg>
+
+            </div>
+
+            <h3>Occasion suitability</h3>
+
+            <p>@Model.Feedback.OccasionSuitability</p>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">04</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M3 8l4-5h10l4 5-9 13z" />
+
+                    <path d="M3 8h18M7 3l5 18 5-18" />
+
+                </svg>
+
+            </div>
+
+            <h3>Recommended accessories</h3>
+
+            <ul class="result-list">
+
+                @foreach (var accessory in Model.Feedback.RecommendedAccessories)
+                {
+                    <li>@accessory</li>
+                }
+
+            </ul>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">05</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M12 2l2.5 7.5L22 12
+                    l-7.5 2.5L12 22
+                    l-2.5-7.5L2 12
+                    l7.5-2.5z" />
+
+                </svg>
+
+            </div>
+
+            <h3>Possible improvements</h3>
+
+            <ul class="result-list">
+
+                @foreach (var improvement in Model.Feedback.PossibleImprovements)
+                {
+                    <li>@improvement</li>
+                }
+
+            </ul>
+
+        </article>
+
+        <article class="result-card">
+
+            <span class="result-card-number">06</span>
+
+            <div class="result-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <path d="M20 7a9 9 0 0 0-15-2L2 8" />
+
+                    <path d="M2 3v5h5" />
+
+                    <path d="M4 17a9 9 0 0 0 15 2l3-3" />
+
+                    <path d="M22 21v-5h-5" />
+
+                </svg>
+
+            </div>
+
+            <h3>Alternative styling ideas</h3>
+
+            <ul class="result-list">
+
+                @foreach (var alternative in Model.Feedback.AlternativeStylingIdeas)
+                {
+                    <li>@alternative</li>
+                }
+
+            </ul>
+
+        </article>
+
+    </div>
+
+    <div class="result-verdict">
+
+        <span class="section-eyebrow">
+            THE FINAL VERDICT
+        </span>
+
+        <h3>From your AI stylist.</h3>
+
+        <p>@Model.Feedback.FinalVerdict</p>
+
+    </div>
+
+    <div class="results-footer">
+
+        <p class="results-saved">
+
+            <span aria-hidden="true">&#10003;</span>
+
+            This analysis is saved to your account.
+
+        </p>
+
+        <div class="details-actions">
+
+            <a asp-controller="History"
+               asp-action="Index"
+               class="details-secondary-button">
+
+                &larr; Back to My History
+
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="analyse"
+               class="new-analysis-button">
+
+                Analyse another outfit &rarr;
+
+            </a>
+
+        </div>
+
+        <p class="results-disclaimer">
+            AI-generated fashion suggestions are subjective.
+            Your personal style is always your choice.
+        </p>
+
+    </div>
+
+</section>
